@@ -1,27 +1,44 @@
 \subsection{Test Cases For Unit Testing}
 
-\begin{table}[h]
+Unit testing validates individual functions and components in isolation, ensuring correctness of core algorithms and utilities.
+
+\begin{table}[H]
     \setstretch{1.1}
     \centering
     \noindent
     \begin{tabularx}{\textwidth} { 
-        | >{\centering\arraybackslash}X
-        | >{\centering\arraybackslash}X
-        | >{\centering\arraybackslash}X
-        | >{\centering\arraybackslash}X
-        | >{\centering\arraybackslash}X | }
+        | >{\centering\arraybackslash\hsize=0.7\hsize}X
+        | >{\centering\arraybackslash\hsize=0.9\hsize}X
+        | >{\centering\arraybackslash\hsize=1.2\hsize}X
+        | >{\centering\arraybackslash\hsize=1.1\hsize}X
+        | >{\centering\arraybackslash\hsize=1.7\hsize}X
+        | >{\centering\arraybackslash\hsize=0.4\hsize}X | }
         \hline
-        \textbf{Test Case No} & \textbf{Module} & \textbf{Test Description} & \textbf{Expected Result} & \textbf{Result} \\
+        \textbf{Test ID} & \textbf{Module} & \textbf{Test Case} & \textbf{Input} & \textbf{Expected Output} & \textbf{Status} \\
         \hline
-        TC-001 & User Authentication & Test login with valid credentials & Successful login & Pass \\
+        UT-01 & Execution Plan & Valid workflow graph & 4 nodes, 3 edges & Execution plan with 3 phases & Pass \\
         \hline
-        TC-002 & Product Catalog & Verify product search functionality & Relevant products displayed & Pass \\
+        UT-02 & Execution Plan & Cyclic graph detection & Graph with cycle & Error: cycle detected & Pass \\
         \hline
-        TC-003 & Shopping Cart & Add item to cart & Item appears in cart & Pass \\
+        UT-03 & Encryption & Credential encryption & "test\_password" & IV:ciphertext format & Pass \\
+        \hline
+        UT-04 & Encryption & Decryption correctness & Encrypted credential & Original plaintext & Pass \\
+        \hline
+        UT-05 & Cron Parser & Valid cron expression & "0 9 * * 1" & Next Monday 9:00 AM & Pass \\
+        \hline
+        UT-06 & Cron Parser & Invalid cron syntax & "invalid" & Error: invalid expression & Pass \\
+        \hline
+        UT-07 & Credit Deduction & Sufficient balance & User with 100 credits, deduct 10 & Balance: 90, success: true & Pass \\
+        \hline
+        UT-08 & Credit Deduction & Insufficient balance & User with 5 credits, deduct 10 & Balance: 5, success: false & Pass \\
         \hline
     \end{tabularx}
     \newline
     \caption{Unit Testing Test Cases}
 \end{table}
 
-\vfill
+\para{
+Unit tests execute using Node.js test runner with assertions validating expected behaviors. Mock objects simulate database interactions for isolated testing without external dependencies.
+}
+
+\vspace{0.5em}

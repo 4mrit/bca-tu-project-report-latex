@@ -1,27 +1,36 @@
 \subsection{Test Cases For System Testing}
 
-\begin{table}[h]
+System testing validates end-to-end functionality.
+
+\begin{table}[H]
     \setstretch{1.1}
     \centering
     \noindent
     \begin{tabularx}{\textwidth} { 
-        | >{\centering\arraybackslash}X
-        | >{\centering\arraybackslash}X
-        | >{\centering\arraybackslash}X
-        | >{\centering\arraybackslash}X
-        | >{\centering\arraybackslash}X | }
+        | >{\centering\arraybackslash\hsize=0.5\hsize}X
+        | >{\centering\arraybackslash\hsize=0.8\hsize}X
+        | >{\centering\arraybackslash\hsize=1.1\hsize}X
+        | >{\centering\arraybackslash\hsize=1.5\hsize}X
+        | >{\centering\arraybackslash\hsize=1.6\hsize}X
+        | >{\centering\arraybackslash\hsize=0.5\hsize}X | }
         \hline
-        \textbf{Test Case No} & \textbf{Module} & \textbf{Test Description} & \textbf{Expected Result} & \textbf{Result} \\
+        \textbf{Test ID} & \textbf{Feature} & \textbf{Test Scenario} & \textbf{Steps} & \textbf{Expected Result} & \textbf{Status} \\
         \hline
-        TC-001 & User Authentication & Test login with valid credentials & Successful login & Pass \\
+        ST-01 & Workflow Creation & Create basic scraping workflow & 1. Login<br>2. Create workflow<br>3. Add nodes<br>4. Connect edges<br>5. Save & Workflow persisted with valid execution plan & Pass \\
         \hline
-        TC-002 & Product Catalog & Verify product search functionality & Relevant products displayed & Pass \\
+        ST-02 & Workflow Execution & Execute simple workflow & 1. Trigger execution<br>2. Monitor progress & All phases complete, outputs captured & Pass \\
         \hline
-        TC-003 & Shopping Cart & Add item to cart & Item appears in cart & Pass \\
+        ST-03 & Workflow Execution & Execution with insufficient credits & 1. User with 5 credits<br>2. Execute 10-credit workflow & Execution fails with credit error & Pass \\
+        \hline
+        ST-04 & Credit Purchase & Purchase credit pack & 1. Select pack<br>2. Complete Stripe payment<br>3. Verify balance & Credits added to balance & Pass \\
+        \hline
+        ST-05 & Credential Management & Add encrypted credential & 1. Create credential<br>2. Save with encryption & Credential stored encrypted & Pass \\
+        \hline
+        ST-06 & AI Extraction & Extract data using AI & 1. Configure AI node<br>2. Execute on sample page & Structured data extracted & Pass \\
+        \hline
+        ST-07 & Error Handling & Workflow with invalid selector & 1. Execute workflow<br>2. Node fails & Error logged, execution marked failed & Pass \\
         \hline
     \end{tabularx}
     \newline
     \caption{System Testing Test Cases}
 \end{table}
-
-\vfill

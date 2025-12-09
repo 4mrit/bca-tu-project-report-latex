@@ -1,17 +1,37 @@
-\section{Scope and Limitation}
+\section{Scope and Limitations}
 
 \subsection*{Scope}
+
+\para{
 This project covers:
-\begin{itemize}
-    \item The design, development, and deployment of a comprehensive SAAS-based HMS.
-    \item Implementation of core modules including patient registration, appointment scheduling, billing, and reporting.
-    \item Development of a multi-tenant cloud-based solution that supports remote access and real-time data updates.
+}
+
+\begin{itemize}[leftmargin=*]
+\item Visual workflow builder with drag-and-drop interface using React Flow
+\item 12 predefined task types for navigation, interaction, and data extraction
+\item AI-powered extraction using OpenAI for intelligent field detection
+\item Secure credential management with AES-256 encryption
+\item Credit-based billing integrated with Stripe payment processing
+\item Cron-based scheduling for automated workflow execution
+\item Real-time monitoring with phase-level logging and error reporting
+\item Responsive web interface with dark mode and authentication
 \end{itemize}
-\newpage
+
+\vspace{0.5em}
+
 \subsection*{Limitations}
-\begin{itemize}
-    \item The project is developed within a constrained timeframe; advanced features may be limited.
-    \item Initial deployment is tailored exclusively for SolveeTech Pvt. Ltd. and may require further customization for broader use.
-    \item Integration with legacy systems is not included in the current scope.
+
+\para{
+The project has the following limitations:
+}
+
+\begin{itemize}[leftmargin=*]
+\item SQLite database only (PostgreSQL migration required for production)
+\item Browser scraping limited to Chromium via Puppeteer
+\item AI extraction dependent on OpenAI API availability
+\item Single-user workflow execution without concurrent multi-user support
+\item Limited to web scraping tasks only
 \end{itemize}
+
+\vspace{0.5em}
 

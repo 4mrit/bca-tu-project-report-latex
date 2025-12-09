@@ -1,3 +1,74 @@
 \section{Algorithm Details}
 
-Details of Algorithm
+The ZyFlow system implements three core algorithms that provide dependency validation and ordering, reliable scheduling, and credential protection.
+
+\subsection{Directed Acyclic Graph Validation and Topological Sorting Algorithm}
+
+This algorithm validates a workflow graph and produces a phased execution plan. Cycle detection uses depth-first search with three-color marking (white/gray/black); encountering a gray node indicates a back edge and returns a validation error identifying involved nodes. For acyclic graphs, Kahn's algorithm is extended to group nodes into phases: each phase contains nodes whose dependencies are satisfied by prior phases and whose inputs are available (either user-provided or produced earlier). The React Flow node/edge arrays are converted to an adjacency list for efficient traversal. Complexity: $O(V+E)$ time, $O(V)$ space.
+
+\begin{lstlisting}[basicstyle=\ttfamily\small]
+// DAG validation + phase planning
+function PlanExecution(nodes, edges): Phases | Error {
+   adj = buildAdjacency(edges)
+   visited = {}, stack = {}
+   function hasCycle(u):
+      if u in stack: return true
+      if u in visited: return false
+      visited.add(u); stack.add(u)
+      for v in adj[u]: if hasCycle(v): return true
+      stack.remove(u); return false
+   for u in nodes: if hasCycle(u): return Error("cycle")
+
+   indeg = computeInDegree(nodes, adj)
+   ready = [u | indeg[u] == 0]
+   planned = {}; phases = []; p = 1
+   while ready not empty:
+      phaseNodes = []
+      for u in ready:
+         if inputsAvailable(u, planned): phaseNodes.push(u); planned.add(u)
+      phases.push({ phase: p, nodes: phaseNodes })
+      next = []
+      for u in phaseNodes:
+         for v in adj[u]: if --indeg[v] == 0: next.push(v)
+      ready = next; p = p + 1
+   if planned.size < nodes.size: return Error("invalid inputs")
+   return phases
+}
+\end{lstlisting}
+
+\vspace{0.5em}
+
+\subsection{Cron Expression Parsing and Next-Run Calculation}
+
+This algorithm validates standard five-field cron expressions and computes the next execution timestamp (UTC), correctly handling month boundaries, leap years, and DST transitions via timezone-aware conversion. Expressions are validated (tokenized and checked) using a cron-parser; malformed or out-of-range values are rejected with descriptive errors. The next occurrence is found by iterating forward in minute steps until all field constraints match (bounded by a safety window).
+
+\begin{lstlisting}[basicstyle=\ttfamily\small]
+// NextRun(cronExpr) -> Date | Error
+fields = parseCron(cronExpr)
+if not valid(fields): return Error("invalid cron")
+t = nowUTC() + 1 minute
+while withinSafetyWindow(t):
+    if matchesAll(t, fields): return t
+    t = t + 1 minute
+return Error("no match")
+\end{lstlisting}
+
+\vspace{0.5em}
+
+\subsection{Symmetric-key Credential Encryption}
+
+Credentials are encrypted with AES-256-CBC on the application side to protect secrets at rest while allowing decryption during execution. For each credential, a cryptographically secure 16-byte IV is generated (e.g. Node.js `crypto.randomBytes(16)`). The 32-byte key is kept in environment variables. Ciphertext is stored as the hex-encoded IV and ciphertext joined by a colon. Decryption parses the stored value, initializes the decipher with the same key and IV, and recovers plaintext. Complexity is $O(n)$ where $n$ is credential length; storage overhead is the IV (16 bytes) plus padding.
+
+\begin{lstlisting}[basicstyle=\ttfamily\small]
+// Encrypt(plain, keyHex) -> enc
+iv = randomBytes(16)
+ct = AES256CBC_Encrypt(keyHex, iv, PKCS7(plain))
+return hex(iv) + ":" + hex(ct)
+
+// Decrypt(enc, keyHex) -> plain
+[ivHex, ctHex] = split(enc, ":")
+plain = AES256CBC_Decrypt(keyHex, fromHex(ivHex), fromHex(ctHex))
+return removePKCS7(plain)
+\end{lstlisting}
+
+\vspace{0.5em}

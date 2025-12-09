@@ -3,7 +3,7 @@ TEX := main.tex
 OUT := main.pdf
 LATEXMK := latexmk
 LATEXMKFLAGS := -pdf -silent
-ENGINE ?= pdf
+ENGINE ?= xelatex
 
 .PHONY: all pdf clean view
 

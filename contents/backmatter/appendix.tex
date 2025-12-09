@@ -1,6 +1,77 @@
-\chapter*{Appendix}
-\begin{figure}[h]
-  \centering
-  \includegraphics[width=1\linewidth]{contents/backmatter/images/PermissionManagement.jpeg}
-  \caption{Permission Management in HMS}\label{fig:example}
+\appendix
+\chapter{Appendices}
+
+\section{Workflow Task Types}
+
+\begin{table}[H]
+\setstretch{1.15}
+\centering
+\begin{tabularx}{\textwidth} { 
+    | >{\raggedright\arraybackslash\hsize=0.8\hsize}X
+    | >{\raggedright\arraybackslash\hsize=2.0\hsize}X
+    | >{\centering\arraybackslash\hsize=0.4\hsize}X
+    | >{\raggedright\arraybackslash\hsize=1.0\hsize}X
+    | >{\raggedright\arraybackslash\hsize=0.8\hsize}X | }
+    \hline
+    \textbf{Task Type} & \textbf{Description} & \textbf{Cost} & \textbf{Input Parameters} & \textbf{Output Parameters} \\
+    \hline
+    LaunchBrowser & Initialize headless browser instance & 5 & None & Browser instance \\
+    \hline
+    NavigateUrl & Navigate to specified URL & 2 & URL, Wait until & Page loaded \\
+    \hline
+    PageToHtml & Extract full page HTML & 1 & None & HTML content \\
+    \hline
+    ExtractTextFromElement & Extract text from CSS selector & 2 & Selector & Text content \\
+    \hline
+    ExtractDataWithAI & AI-powered structured extraction & 4 & Prompt, Credentials & JSON data \\
+    \hline
+    FillInput & Fill form input field & 1 & Selector, Value & Success status \\
+    \hline
+    ClickElement & Click page element & 1 & Selector & Success status \\
+    \hline
+    WaitForElement & Wait for element to appear & 1 & Selector, Timeout & Success status \\
+    \hline
+    ScrollToElement & Scroll element into view & 1 & Selector & Success status \\
+    \hline
+    ReadPropertyFromJson & Extract JSON property & 1 & JSON, Property path & Property value \\
+    \hline
+    AddPropertyToJson & Add property to JSON & 1 & JSON, Key, Value & Updated JSON \\
+    \hline
+    DeliverViaWebhook & Send data to webhook URL & 1 & URL, Payload & Delivery status \\
+    \hline
+\end{tabularx}
+\caption{Workflow Task Types}
+\end{table}
+
+\section{Application Screenshots}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{contents/backmatter/images/01homepage_ss.png}
 \end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{contents/backmatter/images/02workflow_ss.png}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{contents/backmatter/images/03_ss.png}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{contents/backmatter/images/04_workflow_ss.png}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{contents/backmatter/images/05_runs_ss.png}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{contents/backmatter/images/06_loggs_ss.png}
+\end{figure}
+

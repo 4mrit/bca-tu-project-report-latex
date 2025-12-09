@@ -1,15 +1,12 @@
 \section{Literature Review}
-A number of studies and projects have examined the benefits and challenges of adopting cloud-based systems in healthcare. For example, research by Hsu et al. demonstrated that moving to a SAAS-based management system can significantly reduce operational costs and improve data accuracy. Other studies have focused on the scalability of cloud solutions, noting that multi-tenancy and high availability are critical for systems that serve large, distributed organizations.
+Extensive research exists on web scraping frameworks, workflow automation, and no-code platforms. Scrapy demonstrates the importance of modular architecture in data extraction systems \cite{scrapy2010}. Its pipeline-based design separates request processing, response handling, and data storage, enabling maintainability. Selenium WebDriver provides standardized browser automation APIs for web interaction \cite{selenium2004}. These tools establish proven patterns but require programming expertise, creating barriers for non-technical users.
 
-\para{Several key findings from the literature include:
-\begin{itemize}
-  \item SAAS-based hospital management systems can lead to increased efficiency by automating routine processes such as patient registration, appointment scheduling, and billing.
-  \item Cloud-based models offer significant cost benefits due to reduced infrastructure requirements and simplified maintenance.
-  \item The implementation of SAAS models comes with challenges, particularly in ensuring data privacy and meeting regulatory standards in healthcare.
-  \item Previous projects in similar domains have successfully deployed cloud-based systems that improved inter-departmental communication and allowed real-time updates of patient records.
-\end{itemize}
-}
+\para{Recent research explores AI integration with web data extraction. Chen et al. survey AI-powered extraction techniques, highlighting improvements in entity recognition from semi-structured content \cite{chen2023ai}. Machine learning approaches adapt to structural variations, reducing maintenance burden compared to rigid selector-based strategies. However, AI methods introduce non-determinism, making them complementary to traditional extraction. No-code platforms enable non-programmers to build applications through visual interfaces and pre-built components \cite{nocode2018}\cite{workflow2019}. However, existing no-code scraping tools face limitations in flexibility and observability, with opaque execution models that obscure system behavior.}
 
-\para{
-Overall, the literature supports the shift towards SAAS models in healthcare.The shift towards digital transformation in healthcare has been widely documented \cite{doe2020digital, rahman2021saas}. It highlights not only the economic and operational benefits of these systems but also the importance of addressing security, privacy, and compliance issues during development and deployment. The findings from these studies provide a solid foundation for the design and implementation of the SAAS-based HMS at SolveeTech Pvt. Ltd., and they inform the choices made during the project’s development.
-}
+\para{Ethical frameworks governing web scraping receive attention in literature. The Robots Exclusion Protocol establishes conventions for respectful crawling, while GDPR imposes strict requirements on data collection \cite{gdpr2018}. Workflow automation literature provides foundations relevant to scraping orchestration, describing state management and task coordination in multi-step processes \cite{workflow2019}\cite{businessprocess2020}. These concepts apply to web scraping, where tasks involve sequential steps with conditional logic.}
+
+\para{Several gaps exist in current solutions. No-code scraping tools provide minimal visibility into execution internals, offering only binary success/failure outcomes. Few platforms integrate AI-powered extraction as accessible workflow components. Most visual tools focus on single-page extraction rather than complex multi-page workflows. Many platforms lack built-in support for ethical scraping requirements like robots.txt compliance and rate limiting. Usage-based pricing rarely aligns with actual resource consumption.}
+
+\para{ZyFlow addresses these gaps through comprehensive execution monitoring, integrated AI extraction, modular architecture, built-in compliance features, and transparent credit-based tracking. The platform synthesizes proven practices while innovating in areas identified as deficient.}
+
+\vspace{0.5em}

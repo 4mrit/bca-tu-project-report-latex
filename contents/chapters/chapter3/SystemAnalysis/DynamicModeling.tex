@@ -1,6 +1,20 @@
-\subsection{Dynamic Modeling}
+\subsection{Dynamic Modelling using State and Sequence Diagrams}
 
-\begin{enumerate}[label=\roman*.]
-    \item \textbf{State Diagrams}
-    \item \textbf{Sequence Diagrams}
-\end{enumerate}
+The workflow execution follows a deterministic state machine. A WorkflowExecution begins in PENDING state, transitions to RUNNING during execution, and concludes in either COMPLETED or FAILED state. Individual ExecutionPhases transition from PENDING to RUNNING to COMPLETED/FAILED. The sequence flow involves user authentication, credit verification, phase-by-phase execution according to topological ordering, output capture, and cleanup operations.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{contents/chapters/chapter3/images/state_diagram.png}
+\caption{State Diagram showing workflow execution state transitions}
+\label{fig:state-diagram}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1.0\textwidth]{contents/chapters/chapter3/images/sequence_diagram.png}
+\caption{Sequence Diagram depicting workflow execution flow}
+\label{fig:sequence-diagram}
+\end{figure}
+
+\vspace{0.5em}
+

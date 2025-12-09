@@ -1,1 +1,15 @@
 \subsection{Implementation Details of Modules}
+
+\textbf{Workflow Management Module:}
+The workflow management system implements CRUD operations through server actions. The \texttt{createWorkflow} function initializes workflows with default graph structures containing a browser launch node. The \texttt{updateWorkflow} function persists graph definitions and regenerates execution plans using the topological sorting algorithm. Workflow validation occurs before persistence, checking for entry points, required inputs, and cycle detection. The execution plan is pre-computed and stored as JSON, eliminating runtime graph traversal overhead.
+
+\textbf{Execution Engine Module:}
+The execution engine implements phase-based workflow execution with state management. The \texttt{ExecuteWorkflow} function serves as the orchestrator, iterating through pre-computed execution phases. For each phase, the \texttt{executeWorkflowPhase} function loads node configuration, resolves inputs from the environment, performs atomic credit deduction, invokes the appropriate task executor, captures outputs, and persists structured logs. The environment management system maintains shared state including browser instances and inter-phase data flow. Browser lifecycle management implements lazy initialization and deterministic cleanup.
+
+\textbf{Credit Management Module:}
+The billing system implements atomic credit operations through database constraints. The \texttt{decrementCredits} function uses conditional updates with balance verification in the WHERE clause, ensuring atomicity through database transaction isolation. The \texttt{PurchaseCredits} function integrates with Stripe's payment API, creating payment sessions and handling webhook callbacks for asynchronous payment confirmation. The \texttt{setupUser} function initializes new users with 100 free credits. Credit cost metadata is defined in the task registry, with workflow cost estimation computed during execution plan generation.
+
+\textbf{Credential Security Module:}
+The credential management system implements application-side encryption before database persistence. The \texttt{symmetricEncrypt} function generates random initialization vectors per credential, encrypts using AES-256-CBC with environment-configured keys, and formats the result as "IV:ciphertext". The \texttt{symmetricDecrypt} function parses this format and reverses the encryption. Credential access is restricted to workflow execution contexts through scoped database queries filtering by userId. The encryption key is stored in Vercel's encrypted environment variables, separated from application code and database.
+
+\vspace{0.5em}

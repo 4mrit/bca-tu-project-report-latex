@@ -1,9 +1,79 @@
 \subsection{Requirement Analysis}
 
-Details of Requirement Analysis
+\subsubsection{Functional Requirements}
 
-\begin{enumerate}[label=\roman*.]
-    \item \textbf{Functional Requirements} (Illustrated using use case diagram and use case descriptions)
-    \item \textbf{Non Functional Requirements}
-\end{enumerate}
+The functional requirements define the core capabilities that the ZyFlow system must provide to users. These requirements are illustrated through use case diagrams and detailed descriptions.
+
+\begin{table}[h]
+\centering
+\caption{Functional Requirements}
+\label{tab:functional-requirements}
+\begin{tabularx}{\textwidth}{|l|X|l|}
+\hline
+\textbf{ID} & \textbf{Requirement} & \textbf{Priority} \\
+\hline
+FR1 & User authentication and authorization & High \\
+\hline
+FR2 & Visual workflow creation with drag-and-drop & High \\
+\hline
+FR3 & Support for predefined task types & High \\
+\hline
+FR4 & Workflow execution and monitoring & High \\
+\hline
+FR5 & Credit-based billing system & High \\
+\hline
+FR6 & Secure credential management & High \\
+\hline
+FR7 & Scheduled workflow execution & Medium \\
+\hline
+FR8 & Webhook data delivery & Medium \\
+\hline
+FR9 & AI-powered data extraction & Medium \\
+\hline
+FR10 & Dashboard with analytics & Low \\
+\hline
+\end{tabularx}
+\end{table}
+
+\vspace{0.5em}
+
+\subsubsection{Non-Functional Requirements}
+
+Non-functional requirements specify the quality attributes and constraints that the system must satisfy.
+
+\begin{table}[h]
+\centering
+\caption{Non-Functional Requirements}
+\label{tab:non-functional-requirements}
+\begin{tabularx}{\textwidth}{|l|X|X|}
+\hline
+\textbf{ID} & \textbf{Requirement} & \textbf{Description} \\
+\hline
+NFR1 & Performance & Execute workflows within 5 minutes for typical use cases \\
+\hline
+NFR2 & Security & Encrypt sensitive data and secure API endpoints \\
+\hline
+NFR3 & Usability & Intuitive interface requiring no prior training \\
+\hline
+NFR4 & Scalability & Support 1000+ concurrent users \\
+\hline
+NFR5 & Reliability & 99\% uptime with error handling \\
+\hline
+\end{tabularx}
+\end{table}
+
+Additional derived non-functional quality attributes considered during design include observability through structured logging, maintainability via TypeScript typing, and portability through framework-agnostic data models.
+
+\vspace{0.5em}
+
+\subsection{Use Case Modeling}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{contents/chapters/chapter3/images/use-case-diagram.png}
+\caption{Use Case Diagram showing system actors and their interactions}
+\label{fig:use-case-diagram}
+\end{figure}
+
+\vspace{0.5em}
 
